@@ -43,7 +43,12 @@ omarchy plugin add https://github.com/AryanHamedani/jalali-calendar --enable
 ```
 
 No setup script is required. The stock clock stays in place. For Persian
-and right-to-left layout, set the widget's language to `fa` in Setup → Bar.
+and right-to-left layout, run:
+
+```bash
+omarchy bar set io.github.aryanhamedani.jalali-calendar language fa
+```
+
 Update with `omarchy plugin update io.github.aryanhamedani.jalali-calendar`.
 
 To put the calendar in the stock clock's slot instead, clone this repository
