@@ -9,7 +9,7 @@ terminal, with Iran's official holidays and occasions, lunar ones included.
 English by default; Persian, right to left with Persian digits, is one option
 away.
 
-![Waybar: the date label and its month tooltip](docs/waybar.png)
+![Omarchy: the popup calendar, in English and Persian](preview.png)
 
 - **A date label** in the format you choose: `Friday 8 Aban 14:30`,
   `1405/08/08`, `جمعه ۸ آبان`.
@@ -29,38 +29,48 @@ It is one calendar core with three ways to use it:
 | Desktop | Front end | What you get |
 |---|---|---|
 | **Waybar**, on Hyprland, Sway, niri, river or any wlroots compositor | `waybar/` module | The date label; hover for the month with holidays and today's occasions; scroll through months, click to come back. |
-| **Omarchy** | `omarchy/` shell widget | Takes the stock clock's place with a full popup calendar, year progress and occasions for the day under the pointer. |
+| **Omarchy** | `omarchy/` shell widget | A full popup calendar in the bar, with year progress and occasions for the day under the pointer. Can replace the stock clock if you choose. |
 | **Terminal**, or any other bar | `jalali-calendar` | `today`, `date`, `convert`, a `cal`-style `month`, and the Waybar JSON for bars that read it. |
-
-![Omarchy: the popup calendar, in English and Persian](preview.png)
 
 ## Install
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/AryanHamedani/jalali-calendar/main/install.sh | bash
-```
+### Omarchy
 
-On Omarchy you can instead add it from the
-[plugin marketplace](https://plugins.omarchy.org); it needs no setup:
+Install [Jalali Calendar from the Omarchy Plugin Marketplace](https://plugins.omarchy.org/plugin.html?id=io.github.aryanhamedani.jalali-calendar), or run:
 
 ```bash
 omarchy plugin add https://github.com/AryanHamedani/jalali-calendar --enable
 ```
 
-Run the same command to update. On Omarchy it adds the shell widget (add
-`… | bash -s -- --replace-clock` to put it in the stock clock's slot, keeping
-the clock's settings). Anywhere else it puts `jalali-calendar` in
-`~/.local/bin` and the Waybar module in `~/.config/waybar/`, then prints the
-two lines to add to your Waybar config:
+No setup script is required. The stock clock stays in place. For Persian
+and right-to-left layout, set the widget's language to `fa` in Setup → Bar.
+Update with `omarchy plugin update io.github.aryanhamedani.jalali-calendar`.
+
+To put the calendar in the stock clock's slot instead, clone this repository
+and run `./install.sh --replace-clock` from the checkout. It backs up
+`shell.json` and keeps the clock's settings.
+
+### Waybar and terminal
+
+```bash
+git clone https://github.com/AryanHamedani/jalali-calendar.git
+cd jalali-calendar
+./install.sh --waybar
+```
+
+The installer puts `jalali-calendar` in `~/.local/bin` and the Waybar module
+in `~/.config/waybar/`. It installs Python 3 if needed and tries to install
+the Vazirmatn font for Persian mode. Run it again to update. For Waybar,
+merge these entries into your existing config:
 
 ```jsonc
 "include": ["~/.config/waybar/jalali-calendar.jsonc"],
 "modules-center": ["custom/jalali"],
 ```
 
-and `@import "jalali-calendar.css";` at the top of `style.css`. Either way it
-installs the Vazirmatn font when it can, for Persian mode. It needs Python 3
-and git (and on Omarchy, nothing beyond what Omarchy has).
+Add `@import "jalali-calendar.css";` at the top of `style.css`.
+
+![Waybar: the date label and its month tooltip](docs/waybar.png)
 
 ## Use
 
@@ -230,6 +240,6 @@ especially corrections to occasion names and translations.
 
 ## License
 
-MIT. The Jalali conversion follows the break-table algorithm of
-[jalaali-js](https://github.com/jalaali/jalaali-js) (MIT). The Omarchy widget
-builds on Omarchy's own clock (MIT).
+[MIT](LICENSE), including the original copyright notices for the
+[jalaali-js](https://github.com/jalaali/jalaali-js) conversion code and the
+[Omarchy](https://github.com/omacom/omarchy) clock code.

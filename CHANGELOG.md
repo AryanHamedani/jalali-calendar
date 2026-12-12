@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.2 (2026-12-12)
+
+- Omarchy users can start with the direct marketplace listing, without an
+  installer script or any change to the stock clock.
+- Retain the original MIT copyright notices for the adapted Omarchy clock
+  and Jalali conversion code.
+
 ## 2.1.1 (2026-11-05)
 
 - The sync pull request shows time.ir's text without Markdown, HTML or
